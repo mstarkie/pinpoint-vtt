@@ -1,0 +1,37 @@
+{"properties": [
+  {
+    "name": "pinpoint.transcription.provider",
+    "type": "java.lang.String",
+    "description": "A description for 'pinpoint.transcription.provider'"
+  },
+  {
+    "name": "pinpoint.transcription.whisper.python",
+    "type": "java.lang.String",
+    "description": "A description for 'pinpoint.transcription.whisper.python'"
+  },
+  {
+    "name": "pinpoint.transcription.whisper.ffmpeg-directory",
+    "type": "java.lang.String",
+    "description": "A description for 'pinpoint.transcription.whisper.ffmpeg-directory'"
+  },
+  {
+    "name": "pinpoint.transcription.whisper.model",
+    "type": "java.lang.String",
+    "description": "A description for 'pinpoint.transcription.whisper.model'"
+  },
+  {
+    "name": "pinpoint.transcription.whisper.language",
+    "type": "java.lang.String",
+    "description": "A description for 'pinpoint.transcription.whisper.language'"
+  },
+  {
+    "name": "pinpoint.transcription.whisper.device",
+    "type": "java.lang.String",
+    "description": "A description for 'pinpoint.transcription.whisper.device'"
+  },
+  {
+    "name": "pinpoint.transcription.whisper.timeout",
+    "type": "java.lang.String",
+    "description": "A description for 'pinpoint.transcription.whisper.timeout'"
+  }
+]}
