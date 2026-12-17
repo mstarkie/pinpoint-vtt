@@ -72,3 +72,11 @@ by a different `pinpoint.transcription.provider` value. Return the recognized te
 `TranscriptionException` for an expected provider failure. Set `VTT_PROVIDER` to select that bean.
 The endpoint, multipart field, and JSON response remain the same. This also supports an adapter
 that calls a continuously running model service.
+
+## Transcription diagnostics
+
+Each accepted upload receives an `X-Request-ID` response header. Console messages use that same ID to show upload size, PCM WAV duration/sample rate when available, Whisper process ID/model/device, elapsed processing time, and the final HTTP status. Whisper failures log the last 4096 bytes of process diagnostics before the temporary output is cleaned up. Audio and temporary process logs are still deleted after each request.
+
+The default server processing timeout remains **120 seconds**, and the Magic Leap client waits **150 seconds**. A server timeout returns HTTP **504**; it does not require an unhandled Java exception. Other useful statuses are **429** (provider busy), **502** (Whisper process failed), and **503** (provider unavailable). The headset distinguishes these errors and logs the server detail and request ID. HTTP **0** in the headset log means no HTTP response was received, which can indicate a client timeout or connection failure.
+
+For a failed request, locate its request ID and look for `Whisper ... starting`, `process started`, `completed` or `timed out`, and `returning HTTP ...`. This distinguishes an engine timeout from a completed response that did not reach the headset. A long timeout should be investigated before increasing `WHISPER_TIMEOUT`; the client timeout must remain longer than the server limit if that limit is changed.

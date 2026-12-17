@@ -3,6 +3,7 @@ package com.pinpoint.vtt;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.nio.file.Files;
@@ -64,7 +65,8 @@ class TranscriptionControllerTest {
     void returnsProviderTextAndDeletesTemporaryAudio() throws Exception {
         mvc.perform(multipart("/api/v1/transcriptions").file(
                 new MockMultipartFile("audio", "../../note.wav", "audio/wav", new byte[]{1, 2, 3})))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.text").value("Inspect the bracket."));
+                .andExpect(status().isOk()).andExpect(header().exists("X-Request-ID"))
+                .andExpect(jsonPath("$.text").value("Inspect the bracket."));
         assertThat(provider.received).containsExactly(new byte[]{1, 2, 3});
         assertThat(provider.audio).doesNotExist();
     }
@@ -83,6 +85,7 @@ class TranscriptionControllerTest {
         mvc.perform(multipart("/api/v1/transcriptions").file(
                 new MockMultipartFile("audio", new byte[]{1})))
                 .andExpect(status().isGatewayTimeout())
+                .andExpect(header().exists("X-Request-ID"))
                 .andExpect(jsonPath("$.detail").value("Transcription timed out."));
         assertThat(provider.audio).doesNotExist();
     }
